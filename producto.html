@@ -10,11 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="css/styles.css"/>
 </head>
-<body>
+<body class="has-mobile-cta">
   <div id="site-header"></div>
 
   <section>
-    <a href="index.html#catalogo" style="color:var(--ink-dim);font-size:14px;display:inline-block;margin-bottom:16px">← Volver al catálogo</a>
+    <nav class="breadcrumb">
+      <a href="index.html"><i data-lucide="home"></i> Inicio</a>
+      <i data-lucide="chevron-right"></i>
+      <a href="index.html#catalogo">Catálogo</a>
+      <i data-lucide="chevron-right"></i>
+      <span id="bc-name">Producto</span>
+    </nav>
+
     <div class="detail" id="detail-root">
       <!-- inyectado -->
     </div>
@@ -26,8 +33,17 @@
     <div class="products" id="related-grid"></div>
   </section>
 
+  <!-- STICKY CTA MÓVIL -->
+  <div class="mobile-cta" id="mobile-cta">
+    <div class="price" id="mc-price">$0</div>
+    <button class="btn btn-primary" id="mc-add">
+      <i data-lucide="shopping-cart"></i> Agregar
+    </button>
+  </div>
+
   <div id="site-footer"></div>
 
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script src="js/main.js"></script>
   <script src="js/productos.js"></script>
   <script>
@@ -42,6 +58,9 @@
     let selectedSize = 'M';
     let qty = 1;
 
+    document.getElementById('bc-name').textContent = product.name;
+    document.title = `${product.name} — Stampa Personalizados`;
+
     function render() {
       const shirtHex = COLORS[selectedColor].hex;
       const oldPrice = product.oldPrice
@@ -50,16 +69,20 @@
         <button class="option option-color ${c === selectedColor ? 'selected' : ''}"
                 style="background:${COLORS[c].hex}"
                 title="${COLORS[c].name}"
+                aria-label="Color ${COLORS[c].name}"
                 data-color="${c}"></button>`).join('');
       const sizeOptions = SIZES.map((s) => `
         <button class="option ${s === selectedSize ? 'selected' : ''}" data-size="${s}">${s}</button>`).join('');
 
-      // Galería: misma silueta sobre 4 colores diferentes (o todos los disponibles)
       const thumbColors = product.colors;
-      const thumbsHTML = thumbColors.map((c, i) => `
-        <div class="thumb ${c === selectedColor ? 'active' : ''}" data-thumb="${c}">
+      const thumbsHTML = thumbColors.map((c) => `
+        <div class="thumb ${c === selectedColor ? 'active' : ''}" data-thumb="${c}" title="${COLORS[c].name}">
           ${tshirtSVG(product.design, COLORS[c].hex)}
         </div>`).join('');
+
+      const tag = product.tag
+        ? `<span class="product-tag" style="position:static;display:inline-block;margin-bottom:10px">${product.tag}</span>`
+        : '';
 
       document.getElementById('detail-root').innerHTML = `
         <div class="detail-gallery">
@@ -69,44 +92,56 @@
         <div class="detail-info">
           <div class="detail-cat">${product.cat}</div>
           <h1>${product.name}</h1>
+          ${tag}
           <div class="detail-price">${formatPrice(product.price)} ${oldPrice}</div>
           <p class="detail-desc">${product.desc}</p>
 
           <div class="option-group">
-            <div class="option-label">⚡ Color: <span style="color:var(--ink);font-weight:600">${COLORS[selectedColor].name}</span></div>
+            <div class="option-label"><i data-lucide="palette"></i> Color: <span class="opt-current">${COLORS[selectedColor].name}</span></div>
             <div class="options">${colorOptions}</div>
           </div>
 
           <div class="option-group">
-            <div class="option-label">⚡ Talla: <span style="color:var(--ink);font-weight:600">${selectedSize}</span></div>
+            <div class="option-label"><i data-lucide="ruler"></i> Talla: <span class="opt-current">${selectedSize}</span></div>
             <div class="options">${sizeOptions}</div>
+            <a href="#" onclick="event.preventDefault();showToast('Próximamente: guía de tallas')" class="size-guide">
+              <i data-lucide="help-circle"></i> Guía de tallas
+            </a>
           </div>
 
           <div class="option-group">
-            <div class="option-label">⚡ Cantidad</div>
+            <div class="option-label"><i data-lucide="layers"></i> Cantidad</div>
             <div class="qty-row">
               <div class="qty">
-                <button id="qty-minus">−</button>
+                <button id="qty-minus" aria-label="Disminuir">−</button>
                 <input id="qty-input" type="number" value="${qty}" min="1" max="20"/>
-                <button id="qty-plus">+</button>
+                <button id="qty-plus" aria-label="Aumentar">+</button>
               </div>
               <span style="color:var(--ink-dim);font-size:14px">Máx. 20 por talla</span>
             </div>
           </div>
 
           <div class="detail-actions">
-            <button id="add-cart" class="btn btn-primary">🛒 Agregar al carrito</button>
-            <button id="buy-now" class="btn btn-secondary">⚡ Comprar ahora</button>
+            <button id="add-cart" class="btn btn-primary">
+              <i data-lucide="shopping-cart"></i> Agregar al carrito
+            </button>
+            <button id="buy-now" class="btn btn-secondary">
+              <i data-lucide="zap"></i> Comprar ahora
+            </button>
           </div>
 
           <ul class="guarantees">
-            <li>Estampado de alta calidad</li>
-            <li>Algodón premium</li>
-            <li>Envío a toda Colombia</li>
-            <li>Cambios en 8 días</li>
+            <li><i data-lucide="award"></i> Estampado de alta calidad</li>
+            <li><i data-lucide="shirt"></i> Algodón premium</li>
+            <li><i data-lucide="truck"></i> Envío a toda Colombia</li>
+            <li><i data-lucide="rotate-ccw"></i> Cambios en 8 días</li>
           </ul>
         </div>`;
 
+      // Mobile sticky CTA
+      document.getElementById('mc-price').textContent = formatPrice(product.price);
+
+      initIcons();
       bindDetail();
     }
 
@@ -140,7 +175,7 @@
           id: product.id, name: product.name, price: product.price,
           design: product.design, color: selectedColor, size: selectedSize, qty
         });
-        showToast(`¡${product.name} (${COLORS[selectedColor].name}, ${selectedSize}) × ${qty} agregada!`);
+        showToast(`${product.name} (${COLORS[selectedColor].name}, ${selectedSize}) × ${qty} agregada`, 'success');
       });
       document.getElementById('buy-now').addEventListener('click', () => {
         Cart.add({
@@ -151,26 +186,92 @@
       });
     }
 
+    // Mobile sticky CTA action
+    document.getElementById('mc-add').addEventListener('click', () => {
+      Cart.add({
+        id: product.id, name: product.name, price: product.price,
+        design: product.design, color: selectedColor, size: selectedSize, qty
+      });
+      showToast(`${product.name} agregada`, 'success');
+    });
+
     render();
 
-    // Relacionados (misma categoría, distintos)
+    // Relacionados
     const related = PRODUCTOS.filter((p) => p.cat === product.cat && p.id !== product.id).slice(0, 4);
     const relatedList = related.length ? related : PRODUCTOS.filter((p) => p.id !== product.id).slice(0, 4);
     document.getElementById('related-grid').innerHTML = relatedList.map(productCardHTML).join('');
+    initIcons();
     document.querySelectorAll('#related-grid [data-add]').forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         const p = getProduct(btn.dataset.add);
         Cart.add({ id: p.id, name: p.name, price: p.price, design: p.design, color: p.colors[0], size: 'M', qty: 1 });
-        showToast(`¡${p.name} agregada al carrito!`);
+        showToast(`${p.name} agregada`, 'success');
       });
     });
     document.querySelectorAll('#related-grid .product-card').forEach((card) => {
       card.addEventListener('click', (e) => {
-        if (e.target.matches('[data-add]')) return;
+        if (e.target.closest('[data-add]')) return;
         window.location.href = `producto.html?id=${card.dataset.id}`;
       });
     });
   </script>
+
+  <style>
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      color: var(--ink-soft, #8c7da3);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .breadcrumb a {
+      color: var(--ink-dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .breadcrumb a:hover { color: var(--cyan); }
+    .breadcrumb svg { width: 14px; height: 14px; }
+    .breadcrumb span { color: var(--ink); }
+
+    .option-label {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+    }
+    .option-label svg { width: 16px; height: 16px; color: var(--pink); }
+    .opt-current { color: var(--ink); font-weight: 600; margin-left: 2px; }
+
+    .size-guide {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--cyan);
+      margin-top: 8px;
+    }
+    .size-guide svg { width: 14px; height: 14px; }
+
+    .guarantees li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .guarantees li::before { content: none !important; }
+    .guarantees li svg {
+      width: 18px;
+      height: 18px;
+      color: var(--yellow);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 720px) {
+      .detail-actions .btn { width: 100%; }
+    }
+  </style>
 </body>
 </html>

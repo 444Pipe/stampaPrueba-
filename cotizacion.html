@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
 
   <style>
     :root {
@@ -363,15 +364,30 @@
       color: var(--ink);
       line-height: 1.5;
     }
-    .plan-features li::before {
-      content: '⚡';
+    .plan-features li svg.bullet {
+      width: 16px;
+      height: 16px;
       color: var(--yellow);
       flex-shrink: 0;
-      font-size: 14px;
       margin-top: 1px;
+      stroke-width: 2.5;
     }
     .plan-features li.x { color: var(--ink-soft); }
-    .plan-features li.x::before { content: '✕'; color: #ff4060; }
+    .plan-features li.x svg.bullet { color: #ff4060; }
+
+    /* Lucide en cotización */
+    [data-lucide], .lucide { display: inline-block; vertical-align: middle; }
+    .info-card h4 { display: inline-flex !important; align-items: center; gap: 8px; }
+    .info-card h4 svg { width: 18px; height: 18px; stroke: currentColor; fill: none; }
+    .info-card p { display: flex; align-items: center; gap: 8px; }
+    .info-card p svg { width: 14px; height: 14px; color: var(--cyan); flex-shrink: 0; }
+    .term-card h5 { display: inline-flex !important; align-items: center; gap: 8px; }
+    .term-card h5 svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
+    .plan-badge { display: inline-flex; align-items: center; gap: 5px; }
+    .plan-badge svg { width: 12px; height: 12px; }
+    .toolbar p svg { width: 16px; height: 16px; vertical-align: middle; color: var(--cyan); }
+    .btn-print, .btn-back { display: inline-flex !important; align-items: center; gap: 8px; }
+    .btn-print svg, .btn-back svg { width: 16px; height: 16px; stroke: currentColor; fill: none; }
 
     /* Sello AF dentro del plan */
     .plan-stamp {
@@ -424,8 +440,17 @@
       width: 22%;
     }
     .compare th:nth-child(3) { background: rgba(198, 255, 0, 0.15); color: var(--lime); }
-    .compare td .yes { color: var(--lime); font-weight: 800; font-size: 16px; }
-    .compare td .no { color: #ff4060; font-weight: 800; font-size: 16px; }
+    .compare td .yes, .compare td .no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+    .compare td .yes { background: rgba(198, 255, 0, 0.15); color: var(--lime); }
+    .compare td .no  { background: rgba(255, 64, 96, 0.12); color: #ff4060; }
+    .compare td .yes svg, .compare td .no svg { width: 14px; height: 14px; stroke-width: 3; }
     .compare tr:last-child td { border-bottom: 0; }
 
     /* ===== TÉRMINOS ===== */
@@ -854,21 +879,23 @@
   <!-- ===== TOOLBAR (no se imprime) ===== -->
   <div class="toolbar">
     <div>
-      <p>📄 Listo para guardar como PDF. Pulsa <b>"Descargar PDF"</b> o <b>Ctrl + P</b>.</p>
+      <p><i data-lucide="file-text"></i> Listo para guardar como PDF. Pulsa <b>"Descargar PDF"</b> o <b>Ctrl + P</b>.</p>
       <p style="font-size:12px;color:var(--cyan);margin-top:4px">
-        💡 En el diálogo del navegador: <b>Más configuración</b> → activa <b>"Gráficos de fondo"</b> y pon <b>Márgenes: Ninguno</b> para que se vea el fondo oscuro.
+        <i data-lucide="lightbulb"></i> En el diálogo del navegador: <b>Más configuración</b> → activa <b>"Gráficos de fondo"</b> y pon <b>Márgenes: Ninguno</b> para que se vea el fondo oscuro.
       </p>
     </div>
     <div style="display:flex;gap:10px">
-      <a href="index.html" class="btn-back">← Volver al sitio</a>
-      <button class="btn-print" onclick="printDoc()">⬇ Descargar PDF</button>
+      <a href="index.html" class="btn-back"><i data-lucide="arrow-left"></i> Volver al sitio</a>
+      <button class="btn-print" onclick="printDoc()"><i data-lucide="download"></i> Descargar PDF</button>
     </div>
   </div>
 
   <!-- ===== Modal con instrucciones rápidas antes de imprimir ===== -->
   <div id="print-hint" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);backdrop-filter:blur(8px);z-index:9999;align-items:center;justify-content:center;padding:20px">
     <div style="background:linear-gradient(180deg,#1a0028,#14001f);border:1px solid #ff2d95;border-radius:18px;padding:28px;max-width:480px;width:100%;box-shadow:0 0 40px rgba(255,45,149,0.4)">
-      <h3 style="font-family:'Bangers',sans-serif;letter-spacing:3px;font-size:24px;color:#c6ff00;margin-bottom:14px">⚡ Antes de guardar el PDF</h3>
+      <h3 style="font-family:'Bangers',sans-serif;letter-spacing:3px;font-size:24px;color:#c6ff00;margin-bottom:14px;display:inline-flex;align-items:center;gap:10px">
+        <i data-lucide="printer" style="width:22px;height:22px"></i> Antes de guardar el PDF
+      </h3>
       <p style="color:#c4b5d8;font-size:14px;margin-bottom:8px">Para que el fondo oscuro neón se conserve, en el diálogo de impresión:</p>
       <ol style="color:#fff;font-size:14px;padding-left:22px;line-height:1.8;margin-bottom:16px">
         <li>Abre <b style="color:#00e5ff">Más configuración</b></li>
@@ -878,7 +905,9 @@
       </ol>
       <div style="display:flex;gap:10px;justify-content:flex-end">
         <button onclick="document.getElementById('print-hint').style.display='none'" style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:#fff;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:600">Cancelar</button>
-        <button onclick="document.getElementById('print-hint').style.display='none';setTimeout(()=>window.print(),100)" style="background:linear-gradient(135deg,#ff2d95,#ff6b00);border:none;color:#fff;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700">Abrir impresión ⬇</button>
+        <button onclick="document.getElementById('print-hint').style.display='none';setTimeout(()=>window.print(),100)" style="background:linear-gradient(135deg,#ff2d95,#ff6b00);border:none;color:#fff;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px">
+          <i data-lucide="download"></i> Abrir impresión
+        </button>
       </div>
     </div>
   </div>
@@ -887,6 +916,21 @@
     function printDoc() {
       document.getElementById('print-hint').style.display = 'flex';
     }
+
+    // Inicializar Lucide + inyectar bullets en plan-features
+    document.addEventListener('DOMContentLoaded', () => {
+      // Bullets automáticos en cada <li> de los planes
+      document.querySelectorAll('.plan-features li').forEach((li) => {
+        if (li.querySelector('svg.bullet')) return;
+        const isX = li.classList.contains('x');
+        const iconName = isX ? 'x' : 'check';
+        const svgPlaceholder = document.createElement('i');
+        svgPlaceholder.setAttribute('data-lucide', iconName);
+        svgPlaceholder.className = 'bullet';
+        li.insertBefore(svgPlaceholder, li.firstChild);
+      });
+      if (window.lucide) window.lucide.createIcons();
+    });
   </script>
 
   <!-- ===== DOCUMENTO ===== -->
@@ -919,7 +963,7 @@
     <!-- INFO -->
     <section class="info-row">
       <div class="info-card">
-        <h4>⚡ Proveedor</h4>
+        <h4 style="color:var(--cyan)"><i data-lucide="briefcase"></i> Proveedor</h4>
         <div class="with-logo">
           <img src="statics/logoaf.ico" alt="AF Web Studio logo"/>
           <div class="lbl">
@@ -927,15 +971,15 @@
             <span>Desarrollo web a la medida</span>
           </div>
         </div>
-        <p>📧 afwebstudioo@gmail.com</p>
-        <p>📱 WhatsApp directo: por solicitud</p>
+        <p><i data-lucide="mail"></i> afwebstudioo@gmail.com</p>
+        <p><i data-lucide="message-circle-more"></i> WhatsApp directo: por solicitud</p>
       </div>
       <div class="info-card">
-        <h4>⚡ Cliente</h4>
-        <p><b>Stampa Personalizados</b></p>
-        <p>Camisetas estampadas — Colombia</p>
-        <p>📱 322 938 3619</p>
-        <p>🌐 stampa.com (dominio propuesto, extensión .com)</p>
+        <h4 style="color:var(--pink)"><i data-lucide="user-check"></i> Cliente</h4>
+        <p style="font-weight:700;color:var(--ink)"><i data-lucide="store"></i> Stampa Personalizados</p>
+        <p><i data-lucide="map-pin"></i> Camisetas estampadas — Colombia</p>
+        <p><i data-lucide="smartphone"></i> 322 938 3619</p>
+        <p><i data-lucide="globe"></i> stampa.com (dominio propuesto, extensión .com)</p>
       </div>
     </section>
 
@@ -997,7 +1041,7 @@
 
         <!-- PLAN 2 -->
         <div class="plan featured">
-          <div class="plan-badge">⚡ RECOMENDADO</div>
+          <div class="plan-badge"><i data-lucide="zap"></i> RECOMENDADO</div>
           <h3 class="plan-name">Plan PRO</h3>
           <div class="plan-tag">E-commerce profesional + pagos</div>
           <div class="plan-price">
@@ -1041,19 +1085,19 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>Diseño y desarrollo web</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-          <tr><td>Hosting + Dominio + SSL</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-          <tr><td>Catálogo con filtros y búsqueda</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-          <tr><td>Pedido por WhatsApp</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-          <tr><td><b>Notificaciones por correo al concretar venta</b></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-          <tr><td>Comprobante automático al cliente por email</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-          <tr><td>Resumen de ventas diario al admin por email</td><td><span class="no">✕</span></td><td><span class="yes">✓</span></td></tr>
-          <tr><td>Panel admin — gestión de catálogo</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
-          <tr><td>Pasarela de pagos virtual</td><td><span class="no">✕</span></td><td><span class="yes">✓</span></td></tr>
+          <tr><td>Diseño y desarrollo web</td><td><span class="yes"><i data-lucide="check"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
+          <tr><td>Hosting + Dominio + SSL</td><td><span class="yes"><i data-lucide="check"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
+          <tr><td>Catálogo con filtros y búsqueda</td><td><span class="yes"><i data-lucide="check"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
+          <tr><td>Pedido por WhatsApp</td><td><span class="yes"><i data-lucide="check"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
+          <tr><td><b>Notificaciones por correo al concretar venta</b></td><td><span class="yes"><i data-lucide="check"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
+          <tr><td>Comprobante automático al cliente por email</td><td><span class="yes"><i data-lucide="check"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
+          <tr><td>Resumen de ventas diario al admin por email</td><td><span class="no"><i data-lucide="x"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
+          <tr><td>Panel admin — gestión de catálogo</td><td><span class="yes"><i data-lucide="check"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
+          <tr><td>Pasarela de pagos virtual</td><td><span class="no"><i data-lucide="x"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
           <tr><td>Agregar estampados / precios desde el admin</td><td>Básico</td><td><span class="yes">Avanzado</span></td></tr>
-          <tr><td>Reportes de ventas e inventario</td><td><span class="no">✕</span></td><td><span class="yes">✓</span></td></tr>
+          <tr><td>Reportes de ventas e inventario</td><td><span class="no"><i data-lucide="x"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
           <tr><td>Soporte técnico</td><td>Estándar</td><td><span class="yes">Prioritario</span></td></tr>
-          <tr><td>Capacitación de uso</td><td><span class="no">✕</span></td><td><span class="yes">✓</span></td></tr>
+          <tr><td>Capacitación de uso</td><td><span class="no"><i data-lucide="x"></i></span></td><td><span class="yes"><i data-lucide="check"></i></span></td></tr>
         </tbody>
       </table>
     </section>
@@ -1086,31 +1130,31 @@
       <h2 class="section-title">Condiciones comerciales</h2>
       <div class="terms">
         <div class="term-card">
-          <h5>💳 Forma de pago</h5>
+          <h5><i data-lucide="credit-card"></i> Forma de pago</h5>
           <p>Cuota mensual fija. Primer pago al iniciar el desarrollo, siguientes mensualidades por adelantado el día 1 de cada mes.</p>
         </div>
         <div class="term-card">
-          <h5>📅 Permanencia</h5>
+          <h5><i data-lucide="calendar-days"></i> Permanencia</h5>
           <p>Mínimo 6 meses. Después puedes pausar o cancelar con 30 días de aviso.</p>
         </div>
         <div class="term-card">
-          <h5>🛠 Soporte</h5>
+          <h5><i data-lucide="wrench"></i> Soporte</h5>
           <p>Soporte incluido en horario laboral (Lun–Vie 9am a 6pm). Cambios menores ilimitados al catálogo.</p>
         </div>
         <div class="term-card">
-          <h5>🔄 Cambios mayores</h5>
+          <h5><i data-lucide="refresh-cw"></i> Cambios mayores</h5>
           <p>Nuevas funcionalidades fuera del plan se cotizan aparte. Ejemplos: blog, multi-idioma, app móvil.</p>
         </div>
         <div class="term-card">
-          <h5>⚡ Pasarela de pagos (Plan PRO)</h5>
+          <h5><i data-lucide="zap"></i> Pasarela de pagos (Plan PRO)</h5>
           <p>Las comisiones de los proveedores (Wompi, ePayco, Mercado Pago, etc.) las asume el comercio (Stampa). No están incluidas en el plan.</p>
         </div>
         <div class="term-card">
-          <h5>📦 Propiedad</h5>
+          <h5><i data-lucide="package"></i> Propiedad</h5>
           <p>El dominio queda a nombre del cliente. Todo el contenido, diseños y código son propiedad de Stampa al cierre del contrato.</p>
         </div>
         <div class="term-card">
-          <h5>🌐 Dominio incluido</h5>
+          <h5><i data-lucide="globe"></i> Dominio incluido</h5>
           <p>El dominio cubierto en ambos planes es exclusivamente con extensión <b>.com</b>. Otras extensiones (.co, .net, .shop, .store, etc.) tienen costo adicional según el proveedor y se cotizan aparte.</p>
         </div>
       </div>

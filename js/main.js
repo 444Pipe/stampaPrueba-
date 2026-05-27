@@ -49,22 +49,48 @@ const Cart = {
   },
 };
 
-/* ------------------------------------------------------------ */
+/* ------------------------------------------------------------
+   Lucide Icons helper
+   ------------------------------------------------------------ */
 
-function showToast(message) {
+function icon(name, size) {
+  size = size || 16;
+  return `<i data-lucide="${name}" style="width:${size}px;height:${size}px"></i>`;
+}
+
+function initIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+
+/* ------------------------------------------------------------
+   Toast
+   ------------------------------------------------------------ */
+
+function showToast(message, type) {
   let t = document.querySelector('.toast');
   if (!t) {
     t = document.createElement('div');
     t.className = 'toast';
     document.body.appendChild(t);
   }
-  t.textContent = message;
+  const iconName = type === 'success' ? 'check-circle-2'
+                 : type === 'error'   ? 'alert-circle'
+                 : 'shopping-cart';
+  t.innerHTML = `${icon(iconName, 18)} <span>${message}</span>`;
+  t.style.display = 'inline-flex';
+  t.style.alignItems = 'center';
+  t.style.gap = '10px';
+  initIcons();
   requestAnimationFrame(() => t.classList.add('show'));
   clearTimeout(showToast._t);
   showToast._t = setTimeout(() => t.classList.remove('show'), 2400);
 }
 
-/* ------------------------------------------------------------ */
+/* ------------------------------------------------------------
+   Header & Footer compartidos
+   ------------------------------------------------------------ */
 
 function buildHeader(activePage) {
   const headerEl = document.getElementById('site-header');
@@ -76,7 +102,7 @@ function buildHeader(activePage) {
           <img src="statics/logo.jpeg" alt="Stampa logo"/>
           <span>Stampa</span>
         </a>
-        <button class="menu-toggle" aria-label="Menú">☰</button>
+        <button class="menu-toggle" aria-label="Menú">${icon('menu', 24)}</button>
         <ul class="nav-links" id="nav-links">
           <li><a href="index.html" ${activePage==='home'?'style="color:var(--pink)"':''}>Inicio</a></li>
           <li><a href="index.html#catalogo" ${activePage==='catalog'?'style="color:var(--pink)"':''}>Catálogo</a></li>
@@ -84,7 +110,8 @@ function buildHeader(activePage) {
           <li><a href="index.html#contacto">Contacto</a></li>
           <li>
             <a href="carrito.html" class="cart-btn">
-              🛒 <span>Carrito</span>
+              ${icon('shopping-cart', 18)}
+              <span>Carrito</span>
               <span class="cart-count" data-cart-count>0</span>
             </a>
           </li>
@@ -94,6 +121,7 @@ function buildHeader(activePage) {
   const toggle = headerEl.querySelector('.menu-toggle');
   const links = headerEl.querySelector('#nav-links');
   toggle.addEventListener('click', () => links.classList.toggle('open'));
+  initIcons();
 }
 
 function buildFooter() {
@@ -128,9 +156,9 @@ function buildFooter() {
         <div>
           <h4>Contacto</h4>
           <ul>
-            <li><a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener">📱 322 938 3619</a></li>
-            <li><a href="mailto:hola@stampa.co">✉️ hola@stampa.co</a></li>
-            <li><a href="#" onclick="event.preventDefault();showToast('Próximamente')">📍 Bogotá, Colombia</a></li>
+            <li><a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px">${icon('smartphone', 16)} 322 938 3619</a></li>
+            <li><a href="mailto:hola@stampa.co" style="display:inline-flex;align-items:center;gap:8px">${icon('mail', 16)} hola@stampa.co</a></li>
+            <li><a href="#" onclick="event.preventDefault();showToast('Próximamente')" style="display:inline-flex;align-items:center;gap:8px">${icon('map-pin', 16)} Bogotá, Colombia</a></li>
           </ul>
         </div>
       </div>
@@ -141,6 +169,7 @@ function buildFooter() {
         </div>
       </div>
     </footer>`;
+  initIcons();
 }
 
 /* ------------------------------------------------------------
@@ -160,7 +189,7 @@ function cartToWhatsappMessage(extra) {
     return `${idx + 1}. *${i.name}* (Color: ${colorName} | Talla: ${i.size}) × ${i.qty} — $${(i.price * i.qty).toLocaleString('es-CO')}`;
   });
   const total = items.reduce((s, i) => s + i.price * i.qty, 0);
-  let msg = `¡Hola Stampa! 🔥\nQuiero confirmar mi pedido:\n\n${lines.join('\n')}\n\n*Total: $${total.toLocaleString('es-CO')}*`;
+  let msg = `¡Hola Stampa!\nQuiero confirmar mi pedido:\n\n${lines.join('\n')}\n\n*Total: $${total.toLocaleString('es-CO')}*`;
   if (extra) msg += `\n\n${extra}`;
   return msg;
 }
@@ -171,4 +200,5 @@ function cartToWhatsappMessage(extra) {
 
 document.addEventListener('DOMContentLoaded', () => {
   Cart.updateBadge();
+  initIcons();
 });

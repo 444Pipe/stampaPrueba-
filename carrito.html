@@ -14,8 +14,14 @@
   <div id="site-header"></div>
 
   <section>
+    <nav class="breadcrumb">
+      <a href="index.html"><i data-lucide="home"></i> Inicio</a>
+      <i data-lucide="chevron-right"></i>
+      <span>Mi carrito</span>
+    </nav>
+
     <div class="section-head" style="text-align:left">
-      <h2>Tu carrito ⚡</h2>
+      <h2><span class="h-icon"><i data-lucide="shopping-cart"></i> Tu carrito</span></h2>
       <p>Revisa lo que has elegido. Edita cantidades o elimina lo que no necesites antes de pagar.</p>
     </div>
 
@@ -26,6 +32,7 @@
 
   <div id="site-footer"></div>
 
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script src="js/main.js"></script>
   <script src="js/productos.js"></script>
   <script>
@@ -38,10 +45,14 @@
       if (!items.length) {
         root.innerHTML = `
           <div class="cart-empty">
+            <div class="empty-icon"><i data-lucide="shopping-bag"></i></div>
             <h3>Carrito vacío</h3>
-            <p>Aún no has agregado camisetas. ¡Encuentra tu estampada favorita!</p>
-            <a href="index.html#catalogo" class="btn btn-primary" style="margin-top:18px">Ver catálogo</a>
+            <p>Aún no has agregado camisetas. Encuentra tu estampada favorita.</p>
+            <a href="index.html#catalogo" class="btn btn-primary" style="margin-top:18px">
+              <i data-lucide="arrow-right"></i> Ver catálogo
+            </a>
           </div>`;
+        initIcons();
         return;
       }
 
@@ -54,43 +65,72 @@
             <div>
               <h4>${it.name}</h4>
               <div class="meta">
-                <span>🎨 ${colorName}</span>
-                <span>📏 Talla ${it.size}</span>
+                <span class="meta-chip"><i data-lucide="palette"></i> ${colorName}</span>
+                <span class="meta-chip"><i data-lucide="ruler"></i> Talla ${it.size}</span>
               </div>
               <div class="qty" style="margin-top:10px;width:fit-content">
-                <button data-dec="${idx}">−</button>
+                <button data-dec="${idx}" aria-label="Disminuir">−</button>
                 <input type="number" value="${it.qty}" min="1" max="20" data-qty="${idx}"/>
-                <button data-inc="${idx}">+</button>
+                <button data-inc="${idx}" aria-label="Aumentar">+</button>
               </div>
             </div>
             <div class="cart-item-right">
               <div class="price">${formatPrice(it.price * it.qty)}</div>
-              <button class="cart-remove" data-remove="${idx}">Eliminar</button>
+              <button class="cart-remove" data-remove="${idx}">
+                <i data-lucide="trash-2" style="width:14px;height:14px"></i> Eliminar
+              </button>
             </div>
           </div>`;
       }).join('');
 
       const subtotal = Cart.total();
-      const shipping = subtotal >= 150000 ? 0 : 12000;
+      const FREE_SHIPPING = 150000;
+      const shipping = subtotal >= FREE_SHIPPING ? 0 : 12000;
       const total = subtotal + shipping;
+      const progressPct = Math.min(100, Math.round((subtotal / FREE_SHIPPING) * 100));
+
+      const progressHTML = shipping === 0
+        ? `<div class="progress-wrap" style="border-color:rgba(198,255,0,0.4)">
+             <div class="label" style="color:var(--lime)">
+               <i data-lucide="check-circle-2"></i> ¡Tu envío es GRATIS!
+             </div>
+             <div class="progress-bar"><div style="width:100%;background:linear-gradient(90deg,var(--lime),#88b800)"></div></div>
+           </div>`
+        : `<div class="progress-wrap">
+             <div class="label">
+               <i data-lucide="truck"></i> Agrega ${formatPrice(FREE_SHIPPING - subtotal)} más para envío gratis
+             </div>
+             <div class="progress-bar"><div style="width:${progressPct}%"></div></div>
+           </div>`;
 
       root.innerHTML = `
         <div class="cart-list">${itemsHTML}</div>
         <aside class="cart-summary">
-          <h3>Resumen</h3>
-          <div class="summary-row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+          <h3>Resumen del pedido</h3>
+          <div class="summary-row"><span>Subtotal (${items.length} producto${items.length === 1 ? '' : 's'})</span><span>${formatPrice(subtotal)}</span></div>
           <div class="summary-row">
             <span>Envío</span>
-            <span>${shipping === 0 ? '<span style="color:var(--lime)">GRATIS</span>' : formatPrice(shipping)}</span>
+            <span>${shipping === 0 ? '<span style="color:var(--lime);font-weight:700">GRATIS</span>' : formatPrice(shipping)}</span>
           </div>
-          ${shipping > 0 ? `<div style="font-size:12px;color:var(--cyan);margin:8px 0">Agrega ${formatPrice(150000 - subtotal)} más y el envío es gratis</div>` : ''}
+          ${progressHTML}
           <div class="summary-row summary-total"><span>TOTAL</span><span>${formatPrice(total)}</span></div>
-          <a href="checkout.html" class="btn btn-primary">Pagar ahora ⚡</a>
-          <a href="${buildWhatsappURL(cartToWhatsappMessage())}" target="_blank" rel="noopener" class="btn btn-wa">💬 Pedir por WhatsApp</a>
-          <button class="btn btn-ghost" id="clear-cart">Vaciar carrito</button>
+          <a href="checkout.html" class="btn btn-primary">
+            <i data-lucide="credit-card"></i> Pagar ahora
+          </a>
+          <a href="${buildWhatsappURL(cartToWhatsappMessage())}" target="_blank" rel="noopener" class="btn btn-wa">
+            <i data-lucide="message-circle-more"></i> Pedir por WhatsApp
+          </a>
+          <button class="btn btn-ghost" id="clear-cart">
+            <i data-lucide="trash"></i> Vaciar carrito
+          </button>
+          <div class="trust-bar">
+            <span><i data-lucide="shield-check"></i> Compra segura</span>
+            <span><i data-lucide="rotate-ccw"></i> Cambios 8 días</span>
+          </div>
         </aside>`;
 
-      // bind
+      initIcons();
+
       root.querySelectorAll('[data-inc]').forEach((b) => b.addEventListener('click', () => {
         const i = +b.dataset.inc;
         Cart.setQty(i, Cart.read()[i].qty + 1);
@@ -109,7 +149,7 @@
       }));
       root.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => {
         Cart.remove(+b.dataset.remove);
-        showToast('Producto eliminado');
+        showToast('Producto eliminado', 'error');
         render();
       }));
       const clear = document.getElementById('clear-cart');
@@ -123,5 +163,66 @@
 
     render();
   </script>
+
+  <style>
+    .breadcrumb {
+      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      color: var(--ink-soft, #8c7da3); font-size: 13px; margin-bottom: 18px;
+    }
+    .breadcrumb a { color: var(--ink-dim); display: inline-flex; align-items: center; gap: 4px; }
+    .breadcrumb a:hover { color: var(--cyan); }
+    .breadcrumb svg { width: 14px; height: 14px; }
+    .breadcrumb span { color: var(--ink); }
+
+    .empty-icon {
+      width: 96px; height: 96px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: rgba(255, 45, 149, 0.1);
+      border: 2px dashed rgba(255, 45, 149, 0.4);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--pink);
+    }
+    .empty-icon svg { width: 44px; height: 44px; }
+
+    .meta-chip {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-right: 6px !important;
+      font-size: 12px !important;
+    }
+    .meta-chip svg { width: 12px; height: 12px; color: var(--cyan); }
+
+    .cart-remove {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .trust-bar {
+      display: flex;
+      justify-content: space-around;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+      font-size: 12px;
+      color: var(--ink-dim);
+    }
+    .trust-bar span { display: inline-flex; align-items: center; gap: 5px; }
+    .trust-bar svg { width: 14px; height: 14px; color: var(--lime); }
+
+    .cart-summary .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+  </style>
 </body>
 </html>

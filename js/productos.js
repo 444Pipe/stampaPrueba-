@@ -400,6 +400,7 @@ function productCardHTML(p) {
       <div class="product-img-wrap">
         ${tag}
         ${tshirtSVG(p.design, shirtColor)}
+        <div class="quick-view"><i data-lucide="eye"></i> Ver producto</div>
       </div>
       <div class="product-body">
         <span class="product-cat">${p.cat}</span>
@@ -407,7 +408,10 @@ function productCardHTML(p) {
         <div class="color-dots">${dots}</div>
         <div class="product-meta">
           <div class="product-price">${oldPrice}${formatPrice(p.price)}</div>
-          <button class="product-add" data-add="${p.id}">+ Agregar</button>
+          <button class="product-add" data-add="${p.id}" aria-label="Agregar ${p.name} al carrito">
+            <i data-lucide="plus" style="width:14px;height:14px"></i>
+            <span>Agregar</span>
+          </button>
         </div>
       </div>
     </article>`;
@@ -424,6 +428,7 @@ function renderProducts(containerId, filterCat) {
     ? PRODUCTOS.filter((p) => p.cat === filterCat)
     : PRODUCTOS;
   el.innerHTML = list.map(productCardHTML).join('');
+  if (typeof initIcons === 'function') initIcons();
 
   el.querySelectorAll('[data-add]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -439,7 +444,7 @@ function renderProducts(containerId, filterCat) {
         size: 'M',
         qty: 1,
       });
-      showToast(`¡${p.name} agregada al carrito!`);
+      showToast(`¡${p.name} agregada al carrito!`, 'success');
     });
   });
 
