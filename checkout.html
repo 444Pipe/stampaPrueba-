@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pago — Stampa Personalizados</title>
+  <link rel="icon" href="statics/logo.jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section>
+    <div class="section-head" style="text-align:left">
+      <h2>Finalizar compra</h2>
+      <p>Tus datos están seguros. Al confirmar serás redirigido a WhatsApp para coordinar el envío.</p>
+    </div>
+
+    <div id="empty-msg" style="display:none;text-align:center;padding:60px 20px">
+      <h3 style="font-family:var(--font-display);font-size:30px;color:var(--pink);letter-spacing:2px">Tu carrito está vacío</h3>
+      <p style="color:var(--ink-dim);margin:10px 0 20px">No puedes finalizar una compra sin productos.</p>
+      <a href="index.html#catalogo" class="btn btn-primary">Ir al catálogo</a>
+    </div>
+
+    <div class="checkout-wrap" id="checkout-root">
+
+      <div>
+        <!-- DATOS DEL CLIENTE -->
+        <div class="checkout-card">
+          <h3>1. Datos de contacto</h3>
+          <div class="form-row">
+            <div class="field">
+              <label>Nombre completo</label>
+              <input id="f-name" type="text" placeholder="Juan Pérez" required/>
+            </div>
+            <div class="field">
+              <label>Cédula / NIT</label>
+              <input id="f-doc" type="text" placeholder="1.000.000.000"/>
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input id="f-email" type="email" placeholder="tucorreo@email.com"/>
+            </div>
+            <div class="field">
+              <label>Celular</label>
+              <input id="f-phone" type="tel" placeholder="3xx xxx xxxx" required/>
+            </div>
+          </div>
+        </div>
+
+        <!-- ENVÍO -->
+        <div class="checkout-card">
+          <h3>2. Dirección de envío</h3>
+          <div class="form-row">
+            <div class="field">
+              <label>Ciudad</label>
+              <input id="f-city" type="text" placeholder="Bogotá" required/>
+            </div>
+            <div class="field">
+              <label>Departamento</label>
+              <select id="f-dept">
+                <option>Cundinamarca</option><option>Antioquia</option><option>Valle del Cauca</option>
+                <option>Atlántico</option><option>Santander</option><option>Bolívar</option>
+                <option>Risaralda</option><option>Caldas</option><option>Quindío</option>
+                <option>Tolima</option><option>Huila</option><option>Meta</option>
+                <option>Norte de Santander</option><option>Boyacá</option><option>Otro</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>Dirección</label>
+              <input id="f-address" type="text" placeholder="Calle 123 # 45-67, Apto 101" required/>
+            </div>
+            <div class="field full">
+              <label>Notas para la entrega (opcional)</label>
+              <textarea id="f-notes" rows="2" placeholder="Ej: Llamar antes de llegar"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- MÉTODO DE PAGO -->
+        <div class="checkout-card">
+          <h3>3. Método de pago</h3>
+          <p style="color:var(--ink-dim);font-size:14px;margin-bottom:14px">
+            ⚡ Selecciona cómo quieres pagar. Confirmaremos tu pedido por WhatsApp para coordinar la transacción.
+          </p>
+          <div class="payment-methods">
+            <div class="pay-method selected" data-method="pse">
+              <div class="pay-method-icon pse">PSE</div>
+              <div class="pay-method-name">PSE</div>
+              <div class="pay-method-desc">Débito desde tu banco</div>
+            </div>
+            <div class="pay-method" data-method="card">
+              <div class="pay-method-icon card">💳</div>
+              <div class="pay-method-name">Tarjeta</div>
+              <div class="pay-method-desc">Crédito o débito</div>
+            </div>
+            <div class="pay-method" data-method="nequi">
+              <div class="pay-method-icon nequi">NEQUI</div>
+              <div class="pay-method-name">Nequi</div>
+              <div class="pay-method-desc">Pago desde la app</div>
+            </div>
+            <div class="pay-method" data-method="daviplata">
+              <div class="pay-method-icon daviplata">DAVI</div>
+              <div class="pay-method-name">Daviplata</div>
+              <div class="pay-method-desc">Pago desde la app</div>
+            </div>
+            <div class="pay-method" data-method="bancolombia">
+              <div class="pay-method-icon bancolombia">BCOL</div>
+              <div class="pay-method-name">Bancolombia</div>
+              <div class="pay-method-desc">Transferencia / QR</div>
+            </div>
+            <div class="pay-method" data-method="contraentrega">
+              <div class="pay-method-icon contraentrega">💵</div>
+              <div class="pay-method-name">Contra entrega</div>
+              <div class="pay-method-desc">Paga al recibir</div>
+            </div>
+          </div>
+
+          <!-- formulario tarjeta -->
+          <div class="card-form" id="card-form">
+            <div class="form-row">
+              <div class="field full">
+                <label>Número de tarjeta</label>
+                <input id="cc-number" type="text" placeholder="•••• •••• •••• ••••" maxlength="19" inputmode="numeric"/>
+              </div>
+              <div class="field full">
+                <label>Nombre como aparece en la tarjeta</label>
+                <input id="cc-name" type="text" placeholder="NOMBRE APELLIDO"/>
+              </div>
+              <div class="field">
+                <label>Vencimiento</label>
+                <input id="cc-exp" type="text" placeholder="MM/AA" maxlength="5"/>
+              </div>
+              <div class="field">
+                <label>CVV</label>
+                <input id="cc-cvv" type="password" placeholder="•••" maxlength="4" inputmode="numeric"/>
+              </div>
+            </div>
+            <p style="color:var(--ink-dim);font-size:12px;margin-top:8px">🔒 Conexión segura simulada. Tus datos no se almacenan en el navegador.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESUMEN -->
+      <aside class="cart-summary">
+        <h3>Resumen</h3>
+        <div id="summary-items"></div>
+        <div class="summary-row"><span>Subtotal</span><span id="sum-subtotal">$0</span></div>
+        <div class="summary-row"><span>Envío</span><span id="sum-shipping">$0</span></div>
+        <div class="summary-row summary-total"><span>TOTAL</span><span id="sum-total">$0</span></div>
+        <button id="pay-btn" class="btn btn-primary">⚡ Confirmar y pagar</button>
+        <p style="font-size:12px;color:var(--ink-dim);text-align:center;margin-top:10px">
+          Al confirmar aceptas nuestros términos y serás contactado por WhatsApp.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- MODAL DE PAGO -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div id="modal-content">
+        <div class="spinner"></div>
+        <h2 id="modal-title">Procesando pago</h2>
+        <p id="modal-text">Conectando con la pasarela…</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <!-- EmailJS SDK (envío de notificaciones por correo) -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script src="js/main.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/email.js"></script>
+
+  <script>
+    buildHeader();
+    buildFooter();
+
+    let selectedMethod = 'pse';
+
+    function refreshSummary() {
+      const items = Cart.read();
+      if (!items.length) {
+        document.getElementById('checkout-root').style.display = 'none';
+        document.getElementById('empty-msg').style.display = 'block';
+        return;
+      }
+      const itemsHTML = items.map((it) => `
+        <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--ink-dim);margin:6px 0">
+          <span>${it.name} (${it.size}) × ${it.qty}</span>
+          <span style="color:var(--ink)">${formatPrice(it.price * it.qty)}</span>
+        </div>`).join('');
+      document.getElementById('summary-items').innerHTML = itemsHTML +
+        '<hr style="border:0;border-top:1px dashed rgba(255,255,255,0.15);margin:10px 0">';
+      const subtotal = Cart.total();
+      const shipping = subtotal >= 150000 ? 0 : 12000;
+      document.getElementById('sum-subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('sum-shipping').innerHTML = shipping === 0
+        ? '<span style="color:var(--lime)">GRATIS</span>'
+        : formatPrice(shipping);
+      document.getElementById('sum-total').textContent = formatPrice(subtotal + shipping);
+    }
+
+    refreshSummary();
+
+    // Selección método
+    document.querySelectorAll('.pay-method').forEach((m) => {
+      m.addEventListener('click', () => {
+        document.querySelectorAll('.pay-method').forEach((x) => x.classList.remove('selected'));
+        m.classList.add('selected');
+        selectedMethod = m.dataset.method;
+        document.getElementById('card-form').classList.toggle('active', selectedMethod === 'card');
+      });
+    });
+
+    // Formato de tarjeta (cosmético)
+    document.getElementById('cc-number').addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = v.replace(/(\d{4})(?=\d)/g, '$1 ');
+    });
+    document.getElementById('cc-exp').addEventListener('input', (e) => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 4);
+      if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2);
+      e.target.value = v;
+    });
+
+    // Validación mínima
+    function validate() {
+      const required = ['f-name', 'f-phone', 'f-city', 'f-address'];
+      for (const id of required) {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.focus();
+          showToast('Completa los datos de envío y contacto');
+          return false;
+        }
+      }
+      if (selectedMethod === 'card') {
+        const n = document.getElementById('cc-number').value.replace(/\s/g, '');
+        const exp = document.getElementById('cc-exp').value;
+        const cvv = document.getElementById('cc-cvv').value;
+        const name = document.getElementById('cc-name').value;
+        if (n.length < 13 || !name.trim() || !/^\d{2}\/\d{2}$/.test(exp) || cvv.length < 3) {
+          showToast('Revisa los datos de la tarjeta');
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function methodName(m) {
+      return {
+        pse: 'PSE', card: 'Tarjeta', nequi: 'Nequi',
+        daviplata: 'Daviplata', bancolombia: 'Bancolombia',
+        contraentrega: 'Contra entrega'
+      }[m] || m;
+    }
+
+    document.getElementById('pay-btn').addEventListener('click', () => {
+      if (!validate()) return;
+
+      const modal = document.getElementById('modal');
+      const content = document.getElementById('modal-content');
+      modal.classList.add('show');
+
+      // Paso 1: procesando
+      content.innerHTML = `
+        <div class="spinner"></div>
+        <h2>Procesando pago</h2>
+        <p>Conectando con la pasarela de ${methodName(selectedMethod)}…</p>`;
+
+      setTimeout(() => {
+        content.innerHTML = `
+          <div class="spinner"></div>
+          <h2>Verificando</h2>
+          <p>Validando tu información de pago…</p>`;
+      }, 1400);
+
+      // Datos del formulario
+      const customer = {
+        name:    document.getElementById('f-name').value.trim(),
+        doc:     document.getElementById('f-doc').value.trim(),
+        email:   document.getElementById('f-email').value.trim(),
+        phone:   document.getElementById('f-phone').value.trim(),
+        city:    document.getElementById('f-city').value.trim(),
+        dept:    document.getElementById('f-dept').value,
+        address: document.getElementById('f-address').value.trim(),
+        notes:   document.getElementById('f-notes').value.trim(),
+      };
+
+      const items = Cart.read();
+      const subtotal = Cart.total();
+      const shipping = subtotal >= 150000 ? 0 : 12000;
+      const totals = { subtotal, shipping, total: subtotal + shipping };
+
+      const order = {
+        orderId: Mailer.buildOrderId(),
+        items,
+        customer,
+        payment: { method: selectedMethod, label: methodName(selectedMethod) },
+        totals,
+      };
+
+      // Paso 2.5 (~2.2s): notificando por correo
+      setTimeout(() => {
+        if (EMAIL_CONFIG.enabled) {
+          content.innerHTML = `
+            <div class="spinner"></div>
+            <h2>Enviando confirmación</h2>
+            <p>Notificando al equipo Stampa por correo…</p>`;
+        }
+      }, 2200);
+
+      setTimeout(async () => {
+        // Construir mensaje de WhatsApp
+        const extra =
+          `*🧾 Pedido:* ${order.orderId}\n` +
+          `*👤 Cliente:* ${customer.name}\n` +
+          `*📞 Tel:* ${customer.phone}` +
+          (customer.email ? `\n*✉️ Email:* ${customer.email}` : '') +
+          `\n*📍 Envío:* ${customer.address}, ${customer.city} (${customer.dept})` +
+          `\n*💳 Pago elegido:* ${order.payment.label}` +
+          (customer.notes ? `\n*📝 Notas:* ${customer.notes}` : '');
+        const waURL = buildWhatsappURL(cartToWhatsappMessage(extra));
+
+        // Enviar notificación por correo (no bloqueante: si falla, igual seguimos a WhatsApp)
+        let emailResult = { ok: false, orderId: order.orderId };
+        try {
+          emailResult = await Mailer.sendSaleNotification(order);
+        } catch (e) {
+          console.warn('[Checkout] envío de correo lanzó excepción:', e);
+        }
+
+        // Mensaje de estado del correo
+        let mailStatusHTML = '';
+        if (EMAIL_CONFIG.enabled) {
+          mailStatusHTML = emailResult.ok
+            ? `<div style="margin-top:10px;font-size:13px;color:var(--lime)">✉️ Confirmación enviada por correo${customer.email ? ' (con copia a ' + customer.email + ')' : ''}.</div>`
+            : `<div style="margin-top:10px;font-size:12px;color:#ffb86b">⚠️ El correo no pudo enviarse, pero tu pedido sí queda registrado por WhatsApp.</div>`;
+        }
+
+        content.innerHTML = `
+          <div class="modal-check">✓</div>
+          <h2>¡Pedido confirmado!</h2>
+          <p>Pedido <b style="color:var(--lime)">#${order.orderId}</b><br/>Te estamos redirigiendo a WhatsApp para coordinar el envío y el pago final con un asesor Stampa.</p>
+          <a href="${waURL}" target="_blank" rel="noopener" class="btn btn-wa" style="margin-top:6px">💬 Abrir WhatsApp</a>
+          <div style="margin-top:10px;font-size:12px;color:var(--ink-dim)">Si no abre automáticamente, toca el botón.</div>
+          ${mailStatusHTML}`;
+
+        // Vaciar carrito y redirigir
+        Cart.clear();
+        setTimeout(() => {
+          window.location.href = waURL;
+        }, 1600);
+      }, 2800);
+    });
+  </script>
+</body>
+</html>

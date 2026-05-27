@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Producto — Stampa Personalizados</title>
+  <link rel="icon" href="statics/logo.jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section>
+    <a href="index.html#catalogo" style="color:var(--ink-dim);font-size:14px;display:inline-block;margin-bottom:16px">← Volver al catálogo</a>
+    <div class="detail" id="detail-root">
+      <!-- inyectado -->
+    </div>
+  </section>
+
+  <!-- Relacionados -->
+  <section>
+    <div class="section-head"><h2>También te puede gustar</h2></div>
+    <div class="products" id="related-grid"></div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/productos.js"></script>
+  <script>
+    buildHeader('catalog');
+    buildFooter();
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id') || PRODUCTOS[0].id;
+    const product = getProduct(id) || PRODUCTOS[0];
+
+    let selectedColor = product.colors[0];
+    let selectedSize = 'M';
+    let qty = 1;
+
+    function render() {
+      const shirtHex = COLORS[selectedColor].hex;
+      const oldPrice = product.oldPrice
+        ? `<small>${formatPrice(product.oldPrice)}</small>` : '';
+      const colorOptions = product.colors.map((c) => `
+        <button class="option option-color ${c === selectedColor ? 'selected' : ''}"
+                style="background:${COLORS[c].hex}"
+                title="${COLORS[c].name}"
+                data-color="${c}"></button>`).join('');
+      const sizeOptions = SIZES.map((s) => `
+        <button class="option ${s === selectedSize ? 'selected' : ''}" data-size="${s}">${s}</button>`).join('');
+
+      // Galería: misma silueta sobre 4 colores diferentes (o todos los disponibles)
+      const thumbColors = product.colors;
+      const thumbsHTML = thumbColors.map((c, i) => `
+        <div class="thumb ${c === selectedColor ? 'active' : ''}" data-thumb="${c}">
+          ${tshirtSVG(product.design, COLORS[c].hex)}
+        </div>`).join('');
+
+      document.getElementById('detail-root').innerHTML = `
+        <div class="detail-gallery">
+          <div class="detail-main">${tshirtSVG(product.design, shirtHex)}</div>
+          <div class="thumbs">${thumbsHTML}</div>
+        </div>
+        <div class="detail-info">
+          <div class="detail-cat">${product.cat}</div>
+          <h1>${product.name}</h1>
+          <div class="detail-price">${formatPrice(product.price)} ${oldPrice}</div>
+          <p class="detail-desc">${product.desc}</p>
+
+          <div class="option-group">
+            <div class="option-label">⚡ Color: <span style="color:var(--ink);font-weight:600">${COLORS[selectedColor].name}</span></div>
+            <div class="options">${colorOptions}</div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-label">⚡ Talla: <span style="color:var(--ink);font-weight:600">${selectedSize}</span></div>
+            <div class="options">${sizeOptions}</div>
+          </div>
+
+          <div class="option-group">
+            <div class="option-label">⚡ Cantidad</div>
+            <div class="qty-row">
+              <div class="qty">
+                <button id="qty-minus">−</button>
+                <input id="qty-input" type="number" value="${qty}" min="1" max="20"/>
+                <button id="qty-plus">+</button>
+              </div>
+              <span style="color:var(--ink-dim);font-size:14px">Máx. 20 por talla</span>
+            </div>
+          </div>
+
+          <div class="detail-actions">
+            <button id="add-cart" class="btn btn-primary">🛒 Agregar al carrito</button>
+            <button id="buy-now" class="btn btn-secondary">⚡ Comprar ahora</button>
+          </div>
+
+          <ul class="guarantees">
+            <li>Estampado de alta calidad</li>
+            <li>Algodón premium</li>
+            <li>Envío a toda Colombia</li>
+            <li>Cambios en 8 días</li>
+          </ul>
+        </div>`;
+
+      bindDetail();
+    }
+
+    function bindDetail() {
+      document.querySelectorAll('[data-color]').forEach((b) => b.addEventListener('click', () => {
+        selectedColor = b.dataset.color;
+        render();
+      }));
+      document.querySelectorAll('[data-size]').forEach((b) => b.addEventListener('click', () => {
+        selectedSize = b.dataset.size;
+        render();
+      }));
+      document.querySelectorAll('[data-thumb]').forEach((t) => t.addEventListener('click', () => {
+        selectedColor = t.dataset.thumb;
+        render();
+      }));
+      document.getElementById('qty-minus').addEventListener('click', () => {
+        qty = Math.max(1, qty - 1);
+        document.getElementById('qty-input').value = qty;
+      });
+      document.getElementById('qty-plus').addEventListener('click', () => {
+        qty = Math.min(20, qty + 1);
+        document.getElementById('qty-input').value = qty;
+      });
+      document.getElementById('qty-input').addEventListener('change', (e) => {
+        qty = Math.max(1, Math.min(20, parseInt(e.target.value, 10) || 1));
+        e.target.value = qty;
+      });
+      document.getElementById('add-cart').addEventListener('click', () => {
+        Cart.add({
+          id: product.id, name: product.name, price: product.price,
+          design: product.design, color: selectedColor, size: selectedSize, qty
+        });
+        showToast(`¡${product.name} (${COLORS[selectedColor].name}, ${selectedSize}) × ${qty} agregada!`);
+      });
+      document.getElementById('buy-now').addEventListener('click', () => {
+        Cart.add({
+          id: product.id, name: product.name, price: product.price,
+          design: product.design, color: selectedColor, size: selectedSize, qty
+        });
+        window.location.href = 'checkout.html';
+      });
+    }
+
+    render();
+
+    // Relacionados (misma categoría, distintos)
+    const related = PRODUCTOS.filter((p) => p.cat === product.cat && p.id !== product.id).slice(0, 4);
+    const relatedList = related.length ? related : PRODUCTOS.filter((p) => p.id !== product.id).slice(0, 4);
+    document.getElementById('related-grid').innerHTML = relatedList.map(productCardHTML).join('');
+    document.querySelectorAll('#related-grid [data-add]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const p = getProduct(btn.dataset.add);
+        Cart.add({ id: p.id, name: p.name, price: p.price, design: p.design, color: p.colors[0], size: 'M', qty: 1 });
+        showToast(`¡${p.name} agregada al carrito!`);
+      });
+    });
+    document.querySelectorAll('#related-grid .product-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.matches('[data-add]')) return;
+        window.location.href = `producto.html?id=${card.dataset.id}`;
+      });
+    });
+  </script>
+</body>
+</html>

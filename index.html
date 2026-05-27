@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stampa Personalizados — Camisetas con actitud</title>
+  <meta name="description" content="Camisetas estampadas con diseños únicos de rock, música y cultura urbana. Personaliza tu estilo. Envíos a toda Colombia."/>
+  <link rel="icon" href="statics/logo.jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Tu idea.<br/>Tu estilo.<br/>Tu camiseta.</h1>
+      <div class="hero-sub">Stampa Personalizados</div>
+      <p class="hero-lead">
+        Camisetas estampadas con diseños únicos: rock, música, retro 80s y cultura urbana.
+        Elige tu estampado, talla y color — nosotros lo hacemos realidad.
+      </p>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn btn-primary">Ver catálogo ⚡</a>
+        <a href="https://wa.me/573229383619?text=Hola%20Stampa%20%F0%9F%94%A5%20Quiero%20cotizar%20un%20dise%C3%B1o%20personalizado" target="_blank" rel="noopener" class="btn btn-wa">💬 Diseño personalizado</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="statics/logo.jpeg" alt="Stampa Personalizados"/>
+      <div class="hero-badges">
+        <span class="badge badge-pink">⚡ ALTA CALIDAD</span>
+        <span class="badge badge-cyan">DISEÑOS ÚNICOS</span>
+        <span class="badge badge-lime">ENVÍO COLOMBIA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRIP -->
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>★ MÚSICA</span><span>★ ACTITUD</span><span>★ ESTILO</span>
+      <span>★ MÚSICA</span><span>★ ACTITUD</span><span>★ ESTILO</span>
+      <span>★ MÚSICA</span><span>★ ACTITUD</span><span>★ ESTILO</span>
+      <span>★ MÚSICA</span><span>★ ACTITUD</span><span>★ ESTILO</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">🎨</div>
+      <div>
+        <h3>Estampados de alta calidad</h3>
+        <p>Tintas reactivas que aguantan +50 lavadas</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">👕</div>
+      <div>
+        <h3>Diseños únicos</h3>
+        <p>Arte original Stampa, no encontrarás otra igual</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">⚡</div>
+      <div>
+        <h3>Hechos para destacar</h3>
+        <p>Para los que tienen algo que decir con su ropa</p>
+      </div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🚚</div>
+      <div>
+        <h3>Envío a toda Colombia</h3>
+        <p>Recíbelo en 2 a 5 días hábiles</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESTACADOS -->
+  <section id="destacados">
+    <div class="section-head">
+      <h2>Destacados del mes</h2>
+      <p>Las estampas que están encendiendo el catálogo. Edición limitada — no esperes a que se acaben.</p>
+    </div>
+    <div class="products" id="featured-grid"></div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section id="catalogo">
+    <div class="section-head">
+      <h2>Catálogo completo</h2>
+      <p>Encuentra tu estampado. Filtra por categoría y elige el tuyo.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px">
+      <button class="option selected" data-filter="all">Todos</button>
+      <button class="option" data-filter="Diseños Rock">Rock</button>
+      <button class="option" data-filter="Música">Música</button>
+      <button class="option" data-filter="Retro 80s">Retro 80s</button>
+      <button class="option" data-filter="Edición Stampa">Edición Stampa</button>
+      <button class="option" data-filter="Minimal">Minimal</button>
+    </div>
+    <div class="products" id="catalog-grid"></div>
+  </section>
+
+  <!-- NOSOTROS -->
+  <section id="nosotros" style="background:linear-gradient(135deg,rgba(255,45,149,0.05),rgba(0,229,255,0.05));border-radius:24px;border:1px solid rgba(255,45,149,0.15);margin-top:30px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center" class="about-grid">
+      <div>
+        <h2 style="font-family:var(--font-display);letter-spacing:2px;font-size:48px;background:linear-gradient(135deg,var(--lime),var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px">Somos Stampa</h2>
+        <p style="color:var(--ink-dim);font-size:17px;margin-bottom:14px">
+          Nacimos por una idea simple: una camiseta no es solo ropa, es una declaración.
+          En Stampa diseñamos y estampamos prendas para los que entienden que el estilo es una forma de hablar sin abrir la boca.
+        </p>
+        <p style="color:var(--ink-dim);font-size:17px;margin-bottom:22px">
+          Cada estampa es original. Cada pedido se hace con cuidado.
+          Trabajamos con tintas de alta calidad sobre algodón premium, para que tu camiseta dure lo que duran las buenas historias.
+        </p>
+        <a href="https://wa.me/573229383619?text=Hola%20Stampa%2C%20quiero%20conocer%20m%C3%A1s%20sobre%20sus%20productos" target="_blank" rel="noopener" class="btn btn-wa">💬 Habla con nosotros</a>
+      </div>
+      <div class="hero-image" style="aspect-ratio:3/4;max-width:380px;justify-self:center">
+        <img src="statics/WhatsApp Image 2026-05-26 at 4.20.10 PM (3).jpeg" alt="Diseños Stampa"/>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/productos.js"></script>
+  <script>
+    buildHeader('home');
+    buildFooter();
+
+    // Featured: primeros 4 productos con tag
+    const featured = PRODUCTOS.filter((p) => p.tag).slice(0, 4);
+    document.getElementById('featured-grid').innerHTML = featured.map(productCardHTML).join('');
+
+    // Catálogo completo
+    renderProducts('catalog-grid', 'all');
+
+    // Re-bind acciones para destacados
+    document.querySelectorAll('#featured-grid [data-add]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const p = getProduct(btn.dataset.add);
+        Cart.add({ id: p.id, name: p.name, price: p.price, design: p.design, color: p.colors[0], size: 'M', qty: 1 });
+        showToast(`¡${p.name} agregada al carrito!`);
+      });
+    });
+    document.querySelectorAll('#featured-grid .product-card').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.matches('[data-add]')) return;
+        window.location.href = `producto.html?id=${card.dataset.id}`;
+      });
+    });
+
+    // Filtros catálogo
+    document.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-filter]').forEach((b) => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        renderProducts('catalog-grid', btn.dataset.filter);
+      });
+    });
+  </script>
+
+  <style>
+    @media (max-width:920px){ .about-grid { grid-template-columns: 1fr !important; } }
+  </style>
+</body>
+</html>

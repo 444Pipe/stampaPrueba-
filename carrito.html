@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Carrito — Stampa Personalizados</title>
+  <link rel="icon" href="statics/logo.jpeg"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <section>
+    <div class="section-head" style="text-align:left">
+      <h2>Tu carrito ⚡</h2>
+      <p>Revisa lo que has elegido. Edita cantidades o elimina lo que no necesites antes de pagar.</p>
+    </div>
+
+    <div class="cart-wrap" id="cart-root">
+      <!-- inyectado -->
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/productos.js"></script>
+  <script>
+    buildHeader();
+    buildFooter();
+
+    function render() {
+      const items = Cart.read();
+      const root = document.getElementById('cart-root');
+      if (!items.length) {
+        root.innerHTML = `
+          <div class="cart-empty">
+            <h3>Carrito vacío</h3>
+            <p>Aún no has agregado camisetas. ¡Encuentra tu estampada favorita!</p>
+            <a href="index.html#catalogo" class="btn btn-primary" style="margin-top:18px">Ver catálogo</a>
+          </div>`;
+        return;
+      }
+
+      const itemsHTML = items.map((it, idx) => {
+        const colorHex = COLORS[it.color] ? COLORS[it.color].hex : '#000';
+        const colorName = COLORS[it.color] ? COLORS[it.color].name : it.color;
+        return `
+          <div class="cart-item">
+            <div class="cart-thumb">${tshirtSVG(it.design, colorHex)}</div>
+            <div>
+              <h4>${it.name}</h4>
+              <div class="meta">
+                <span>🎨 ${colorName}</span>
+                <span>📏 Talla ${it.size}</span>
+              </div>
+              <div class="qty" style="margin-top:10px;width:fit-content">
+                <button data-dec="${idx}">−</button>
+                <input type="number" value="${it.qty}" min="1" max="20" data-qty="${idx}"/>
+                <button data-inc="${idx}">+</button>
+              </div>
+            </div>
+            <div class="cart-item-right">
+              <div class="price">${formatPrice(it.price * it.qty)}</div>
+              <button class="cart-remove" data-remove="${idx}">Eliminar</button>
+            </div>
+          </div>`;
+      }).join('');
+
+      const subtotal = Cart.total();
+      const shipping = subtotal >= 150000 ? 0 : 12000;
+      const total = subtotal + shipping;
+
+      root.innerHTML = `
+        <div class="cart-list">${itemsHTML}</div>
+        <aside class="cart-summary">
+          <h3>Resumen</h3>
+          <div class="summary-row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+          <div class="summary-row">
+            <span>Envío</span>
+            <span>${shipping === 0 ? '<span style="color:var(--lime)">GRATIS</span>' : formatPrice(shipping)}</span>
+          </div>
+          ${shipping > 0 ? `<div style="font-size:12px;color:var(--cyan);margin:8px 0">Agrega ${formatPrice(150000 - subtotal)} más y el envío es gratis</div>` : ''}
+          <div class="summary-row summary-total"><span>TOTAL</span><span>${formatPrice(total)}</span></div>
+          <a href="checkout.html" class="btn btn-primary">Pagar ahora ⚡</a>
+          <a href="${buildWhatsappURL(cartToWhatsappMessage())}" target="_blank" rel="noopener" class="btn btn-wa">💬 Pedir por WhatsApp</a>
+          <button class="btn btn-ghost" id="clear-cart">Vaciar carrito</button>
+        </aside>`;
+
+      // bind
+      root.querySelectorAll('[data-inc]').forEach((b) => b.addEventListener('click', () => {
+        const i = +b.dataset.inc;
+        Cart.setQty(i, Cart.read()[i].qty + 1);
+        render();
+      }));
+      root.querySelectorAll('[data-dec]').forEach((b) => b.addEventListener('click', () => {
+        const i = +b.dataset.dec;
+        Cart.setQty(i, Cart.read()[i].qty - 1);
+        render();
+      }));
+      root.querySelectorAll('[data-qty]').forEach((inp) => inp.addEventListener('change', (e) => {
+        const i = +inp.dataset.qty;
+        const v = Math.max(1, Math.min(20, parseInt(e.target.value, 10) || 1));
+        Cart.setQty(i, v);
+        render();
+      }));
+      root.querySelectorAll('[data-remove]').forEach((b) => b.addEventListener('click', () => {
+        Cart.remove(+b.dataset.remove);
+        showToast('Producto eliminado');
+        render();
+      }));
+      const clear = document.getElementById('clear-cart');
+      if (clear) clear.addEventListener('click', () => {
+        if (confirm('¿Vaciar el carrito por completo?')) {
+          Cart.clear();
+          render();
+        }
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

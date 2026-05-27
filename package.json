@@ -1,0 +1,15 @@
+{
+  "name": "stampa-personalizados",
+  "version": "1.0.0",
+  "description": "Sitio e-commerce de Stampa Personalizados — camisetas estampadas con redirección a WhatsApp.",
+  "private": true,
+  "scripts": {
+    "start": "serve -s . -l $PORT --no-clipboard"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
